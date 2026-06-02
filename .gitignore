@@ -1,0 +1,127 @@
+# =========================
+# Python cache
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# =========================
+# Virtual environment
+# =========================
+.venv/
+venv/
+env/
+ENV/
+
+# =========================
+# IDE / Editor
+# =========================
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Environment variables / secrets
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+
+# =========================
+# Dataset / raw data / processed data
+# =========================
+data/
+*/data/
+datasets/
+*/datasets/
+
+!data/.gitkeep
+!*/data/.gitkeep
+
+# =========================
+# AI model checkpoints / weights
+# =========================
+checkpoints/
+*/checkpoints/
+
+models/
+*/models/
+
+weights/
+*/weights/
+
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.h5
+*.onnx
+*.joblib
+*.pkl
+*.pickle
+
+# =========================
+# Training outputs / results
+# =========================
+outputs/
+*/outputs/
+
+runs/
+*/runs/
+
+results/
+*/results/
+
+artifacts/
+*/artifacts/
+
+*.csv
+*.tsv
+*.xlsx
+
+!module3/batch_tier1_tier2_results.csv
+
+# =========================
+# Jupyter Notebook
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Test / coverage
+# =========================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# =========================
+# Docker generated files
+# =========================
+docker-data/
+docker-volumes/
+redis-data/
+mysql-data/
+postgres-data/
+
+# Không ignore docker-compose.yml, Dockerfile, init_db.sql, redis.conf
+# vì đây là file cấu hình cần đưa lên Git
+
+# =========================
+# Temporary files
+# =========================
+tmp/
+temp/
+*.tmp
+*.bak

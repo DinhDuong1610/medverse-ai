@@ -1,0 +1,26 @@
+# ---- API Framework ----
+flask
+flask-cors
+
+# ---- Core Dependencies ----
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.11.4
+unidecode
+python-dotenv
+
+# ---- Database ----
+SQLAlchemy==2.0.23
+psycopg2-binary==2.9.9
+
+# ---- Redis ----
+redis==5.0.1
+
+# ---- ML / NLP ----
+lightgbm==4.6.0
+onnxruntime==1.17.0
+transformers==4.36.2
+rapidfuzz==3.6.1
+
+# ---- Utilities ----
+tqdm

@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # --- DATABASE DÙNG CHUNG ---
+  shared_postgres:
+    image: postgres:15-alpine
+    container_name: medisync_unified_db
+    environment:
+      POSTGRES_USER: cds_user
+      POSTGRES_PASSWORD: cds_password
+      POSTGRES_DB: cds_knowledge_base
+    ports:
+      - "5434:5432"  # Map ra Host port 5433 (để khớp với config cũ của bạn)
+    volumes:
+      - pg_unified_data:/var/lib/postgresql/data
+      - ./docker/init_db.sql:/docker-entrypoint-initdb.d/init.sql # Load file SQL gộp
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cds_user -d cds_knowledge_base"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # --- REDIS DÙNG CHUNG ---
+  shared_redis:
+    image: redis:7-alpine
+    container_name: medisync_unified_redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - ./docker/redis.conf:/usr/local/etc/redis/redis.conf
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    restart: always
+
+volumes:
+  pg_unified_data:
