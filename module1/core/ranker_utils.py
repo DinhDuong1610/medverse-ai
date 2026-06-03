@@ -12,8 +12,10 @@ import os
 # -------------------------------
 # Global config
 # -------------------------------
-REDIS_HOST = "localhost"
-REDIS_PORT = 6380
+
+REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
+REDIS_PORT = int(os.getenv("REDIS_PORT", "6380"))
+REDIS_DB = int(os.getenv("REDIS_DB", "0"))
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 ONNX_PATH = os.path.join(DATA_DIR, "simcse_onnx", "model_int8.onnx")
@@ -22,7 +24,7 @@ TOKENIZER_PATH = os.path.join(DATA_DIR, "simcse_onnx")
 # -------------------------------
 # Init shared resources
 # -------------------------------
-r = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, decode_responses=False)
+r = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, db=REDIS_DB, decode_responses=False)
 
 sess = InferenceSession(ONNX_PATH, providers=["CPUExecutionProvider"])
 tokenizer = AutoTokenizer.from_pretrained(TOKENIZER_PATH)

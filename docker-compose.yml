@@ -1,35 +1,58 @@
 version: '3.8'
 
 services:
-  # --- DATABASE DÙNG CHUNG ---
+  ai:
+    build: .
+    container_name: medverse_ai_service
+    ports:
+      - "${AI_PORT:-8000}:8000"
+    environment:
+      - AI_HOST=0.0.0.0
+      - AI_PORT=8000
+      - AI_DEBUG=false
+
+      - DB_HOST=shared_postgres
+      - DB_PORT=5432
+      - DB_NAME=${DB_NAME:-cds_knowledge_base}
+      - DB_USER=${DB_USER:-cds_user}
+      - DB_PASSWORD=${DB_PASSWORD:-cds_password}
+
+      - REDIS_HOST=shared_redis
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+
+      - AI_ENABLE_FALLBACK=true
+    depends_on:
+      - shared_postgres
+      - shared_redis
+
   shared_postgres:
     image: postgres:15-alpine
     container_name: medisync_unified_db
     environment:
-      POSTGRES_USER: cds_user
-      POSTGRES_PASSWORD: cds_password
-      POSTGRES_DB: cds_knowledge_base
+      POSTGRES_USER: ${DB_USER:-cds_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cds_password}
+      POSTGRES_DB: ${DB_NAME:-cds_knowledge_base}
     ports:
-      - "5434:5432"  # Map ra Host port 5433 (để khớp với config cũ của bạn)
+      - "${DB_PORT:-5434}:5432"
     volumes:
       - pg_unified_data:/var/lib/postgresql/data
-      - ./docker/init_db.sql:/docker-entrypoint-initdb.d/init.sql # Load file SQL gộp
+      - ./docker/init_db.sql:/docker-entrypoint-initdb.d/init.sql
     restart: always
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U cds_user -d cds_knowledge_base"]
+      test: [ "CMD-SHELL", "pg_isready -U ${DB_USER:-cds_user} -d ${DB_NAME:-cds_knowledge_base}" ]
       interval: 5s
       timeout: 5s
       retries: 5
 
-  # --- REDIS DÙNG CHUNG ---
   shared_redis:
     image: redis:7-alpine
     container_name: medisync_unified_redis
     ports:
-      - "6380:6379"
+      - "${REDIS_PORT:-6380}:6379"
     volumes:
       - ./docker/redis.conf:/usr/local/etc/redis/redis.conf
-    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    command: [ "redis-server", "/usr/local/etc/redis/redis.conf" ]
     restart: always
 
 volumes:
