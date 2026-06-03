@@ -23,12 +23,12 @@ from module1.core.synonym_profile import (
 # ============================================ 
 
 DB_HOST = os.getenv("DB_HOST", "localhost")
-DB_PORT = os.getenv("DB_PORT", "5432")
+DB_PORT = os.getenv("DB_PORT", "5434")
 DB_USER = os.getenv("DB_USER", "cds_user")
-DB_PASS = os.getenv("DB_PASS", "cds_password")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "cds_password")
 DB_NAME = os.getenv("DB_NAME", "cds_knowledge_base")
 
-POSTGRES_URL = "postgresql://cds_user:cds_password@localhost:5434/cds_knowledge_base"
+POSTGRES_URL = f"postgresql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")

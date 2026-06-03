@@ -1,0 +1,15 @@
+﻿{
+  "target_medications": [
+    {
+      "atc_code": "J01CA04",
+      "dose": "500mg"
+    }
+  ],
+  "patient_context": {
+    "allergies": [
+      {
+        "text": "Penicillin"
+      }
+    ]
+  }
+}

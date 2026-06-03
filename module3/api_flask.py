@@ -11,17 +11,20 @@ from module3.core.cds_engine import CDSEngine
 cds_bp = Blueprint('cds_module', __name__)
 
 # Config trỏ vào Database/Redis chung (Port 5433, 6379)
+import os
+
 POSTGRES_CONFIG = {
-    "dbname": "cds_knowledge_base",
-    "user": "cds_user",
-    "password": "cds_password",
-    "host": "localhost",
-    "port": "5434"
+    "dbname": os.getenv("DB_NAME", "cds_knowledge_base"),
+    "user": os.getenv("DB_USER", "cds_user"),
+    "password": os.getenv("DB_PASSWORD", "cds_password"),
+    "host": os.getenv("DB_HOST", "localhost"),
+    "port": os.getenv("DB_PORT", "5434")
 }
+
 REDIS_CONFIG = {
-    "host": "localhost",
-    "port": 6380,
-    "db": 0
+    "host": os.getenv("REDIS_HOST", "localhost"),
+    "port": int(os.getenv("REDIS_PORT", "6380")),
+    "db": int(os.getenv("REDIS_DB", "0"))
 }
 
 # Lấy đường dẫn model tương đối chính xác
